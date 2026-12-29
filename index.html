@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Karasan LLC — Android apps and Chrome extensions</title>
+<meta name="description" content="Karasan LLC is an independent software company registered in Wyoming. We build apps for Android and extensions for Google Chrome.">
+<meta name="theme-color" content="#faf7ed">
+<meta property="og:title" content="Karasan LLC">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Independent software for Android and Google Chrome.">
+<meta property="og:url" content="https://karasanllc.github.io/">
+<link rel="canonical" href="https://karasanllc.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2311302f'/%3E%3Cpath d='M9 48 27 12l6 12-12 24zm17 0L41 18l15 30H44l-3-7-3 7z' fill='%23fff8e8'/%3E%3Ccircle cx='50' cy='14' r='6' fill='%23ff7847'/%3E%3C/svg%3E">
+<meta name="google-site-verification" content="QXWBBd8kqWfTA0l8GzlQ77kRXonbuNEX57Vp8SM1jfU" />
+<style>
+*{box-sizing:border-box}
+:root{--paper:#fcfaf4;--sky:#f9f6ea;--ink:#103331;--text:#33524e;--rule:#d4dacf;--signal:#c84620;--bright:#fb693d;--sun:#ff7946;--cloud:#fffcf0;--ice:#fff9df;--ridge:#7caaa4;--haze:#aecbbd;--rock:#26575a;--shadow:#163f43;--pine:#0c3133;--mid:#28605b;--water:#82b7ac;--glint:#fff2c9;--dusk:0;--day:1;color-scheme:light}
+html.night{--paper:#10282e;--sky:#142d3c;--ink:#f3efda;--text:#c1d6d2;--rule:#37515a;--signal:#ff9362;--sun:#fff0c0;--ice:#98bac4;--cloud:#385360;--ridge:#416778;--haze:#335468;--rock:#203f52;--shadow:#122f3c;--mid:#112d35;--pine:#081f29;--water:#275265;--glint:#eacc8c;--dusk:1;--day:0;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:2rem}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a,button{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:3px solid var(--bright);outline-offset:5px}
+svg{display:block}
+.wrap{width:min(87%,1260px);margin:auto}
+.mast{background:var(--sky);position:relative;overflow:hidden;isolation:isolate}
+header,nav,.brand,.btn,.row,.tag,.mode,.more,footer .wrap{display:flex;align-items:center}
+header{height:96px;justify-content:space-between;gap:20px}
+.brand{gap:10px;font-size:25px;letter-spacing:-1.15px;font-weight:720;line-height:1.1}
+.brand small{font-weight:500;font-size:.58em;letter-spacing:-.035em;margin-left:1px}
+.brand svg{width:41px;height:auto}
+nav{gap:clamp(22px,3.2vw,54px);font-size:15px;font-weight:550;letter-spacing:-.02em}
+nav a:hover,.more:hover,footer a:hover{color:var(--signal)}
+.mode[hidden]{display:none}.mode{border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);border-radius:50%;width:42px;height:42px;justify-content:center}
+.mode:hover{border-color:currentColor}
+.mode svg{width:20px;height:20px}
+.night .moon,html:not(.night) .day{display:none}
+.hero{min-height:clamp(540px,42.5vw,744px);padding:clamp(55px,6.5vw,108px) 0 clamp(124px,11vw,210px);position:relative}
+.tag{font:600 11px/1.5 ui-monospace,"SFMono-Regular",Consolas,monospace;letter-spacing:.13em;text-transform:uppercase;gap:10px}
+.tag:before{content:"";width:23px;height:2px;background:var(--bright)}
+h1,h2,h3,p{margin:0}
+h1{font-weight:600;font-size:clamp(65px,7vw,105px);line-height:.99;letter-spacing:-.075em;margin:26px 0 24px -0.055em}
+em{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.057em}
+.intro{line-height:1.55;font-size:clamp(18px,1.42vw,22px);color:var(--text);letter-spacing:-.021em;max-width:min(38vw,422px);text-wrap:pretty}
+.btn{gap:25px;border-radius:100px;background:var(--ink);color:var(--sky);padding:15px 22px;width:fit-content;font-size:15px;font-weight:600;letter-spacing:-.02em;margin-top:31px;transition:transform .2s}
+.btn svg,.more svg{width:18px}
+.btn:hover{transform:translateY(-3px)}
+.scene{position:absolute;bottom:-1px;right:0;width:100%;height:auto;z-index:-1;pointer-events:none}
+.scene *{transition:fill .55s,opacity .5s,stop-color .55s}
+.work{padding:clamp(64px,6vw,112px) 0 clamp(60px,7vw,110px)}
+h2{font-size:clamp(40px,4.4vw,72px);line-height:1.1;font-weight:530;letter-spacing:-.066em}
+.row{justify-content:space-between;gap:24px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:6.2%;margin-top:42px}
+article{padding-top:30px;border-top:1px solid var(--rule)}
+.icon{height:50px;width:50px}
+.status{font:500 11px/1.3 ui-monospace,"SFMono-Regular",Consolas,monospace;display:inline-flex;gap:8px;align-items:center;letter-spacing:.06em;text-transform:uppercase;color:var(--text)}
+.status:before{content:"";background:var(--bright);width:7px;height:7px;border-radius:100%}
+h3{font-size:clamp(26px,2.4vw,40px);letter-spacing:-.055em;line-height:1.2;font-weight:550;margin:28px 0 12px}
+article p,.copy p{font-size:clamp(17px,1.23vw,20px);color:var(--text);max-width:48ch;letter-spacing:-.015em;text-wrap:pretty}
+.about{background:var(--pine);color:#fffaeb;padding:clamp(58px,6vw,96px) 0}
+.about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:6.2%;align-items:start}
+.about h2{margin-top:24px}
+.copy p{color:#d3e1db;max-width:47ch}
+.copy p+p{margin-top:14px}
+.more{width:fit-content;gap:13px;font-weight:600;font-size:16px;margin-top:24px;padding:0 0 4px;border-bottom:1px solid var(--bright)}
+.more:hover{color:#ffae87}
+.note{display:block;color:#afc3bd;font-size:13px;margin-top:14px;line-height:1.6}
+footer .wrap{min-height:94px;justify-content:space-between;gap:25px;color:var(--text);font-size:14px}
+footer a{display:flex;gap:8px;align-items:center}
+.skip{position:absolute;left:12px;top:-200px;z-index:9;background:var(--ink);color:var(--paper);padding:10px}
+.skip:focus{top:12px}
+@media(min-width:1700px){.scene{width:100%;height:92%;}}
+@media(max-width:1030px){.wrap{width:89%}.intro{max-width:42vw}.scene{width:106%;right:-3%}h1{font-size:clamp(57px,7.3vw,77px)}.hero{min-height:525px}.tag{font-size:10px}}
+@media(max-width:780px){
+header{height:78px}.brand{font-size:22px;gap:7px}.brand svg{width:35px}nav{gap:20px;font-size:14px}.mode{width:37px;height:37px}
+.wrap{width:87%}.hero{padding:48px 0 58vw;min-height:0}.intro{max-width:min(91%,416px);font-size:18px}h1{font-size:clamp(54px,11.3vw,80px);margin:22px 0 20px}.scene{width:154%;right:0}.btn{margin-top:24px;font-size:14px;padding:14px 20px}
+.grid,.about .wrap{grid-template-columns:1fr;gap:40px}.grid{margin-top:30px}h3{margin-top:20px}.icon{width:43px;height:43px}.work,.about{padding:58px 0}.about .wrap{gap:26px}footer .wrap{min-height:82px;font-size:13px}
+}
+@media(max-width:510px){nav a:first-child{display:none}.brand small{font-size:12px}.tag{font-size:10px;letter-spacing:.08em}.intro{max-width:100%;font-size:17px}nav{gap:15px}.hero{padding-top:37px}h1{font-size:clamp(49px,13.7vw,70px)}}
+@media(max-width:349px){nav a{display:none}.tag{font-size:9px}.brand{font-size:20px}h1{font-size:46px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+</style>
+</head>
+<body>
+<a href="#work" class="skip">Skip to software</a>
+<main>
+<div class="mast" id="top">
+<header class="wrap">
+<a class="brand" href="#top" aria-label="Karasan LLC home"><svg viewBox="0 0 58 48" aria-hidden="true"><path fill="currentColor" d="M0 43 20 3l7 14-13 26zm19 0L36 9l17 34H39l-3-7-3 7z"/><circle cx="50" cy="7" r="6" fill="var(--bright)"/></svg><span>Karasan <small>LLC</small></span></a>
+<nav aria-label="Main"><a href="#work">Software</a><a href="#company">Contact</a><button class="mode" type="button" aria-label="Night mode" aria-pressed="false" title="Switch between day and night" hidden>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path class="moon" d="M20.7 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/><g class="day"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g></svg>
+</button></nav>
+</header>
+<div class="hero wrap">
+<div class="tag">Independent software studio</div>
+<h1>From pocket<br><em>to desktop.</em></h1>
+<p class="intro">Karasan builds Android apps and Chrome extensions for the small tasks you do every day.</p>
+<a class="btn" href="#work">What we build <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 2v15m-6-6 6 6 6-6"/></svg></a>
+</div>
+<svg xmlns="http://www.w3.org/2000/svg" class="scene" viewBox="0 0 1440 620" preserveAspectRatio="none" role="img" aria-label="Illustration of a winding river through pine forests and snow-capped Wyoming peaks">
+<defs>
+<linearGradient id="horizon" x1="0" x2="0" y1="0" y2="1">
+<stop stop-color="var(--sky)" stop-opacity="0"/><stop offset="1" stop-color="var(--sun)" stop-opacity=".21"/>
+</linearGradient>
+<linearGradient id="lake" x2=".23" y2="1">
+<stop stop-color="var(--glint)"/><stop offset=".24" stop-color="var(--water)"/><stop offset="1" stop-color="var(--mid)"/>
+</linearGradient>
+<linearGradient id="snow" x2=".45" y2="1"><stop stop-color="var(--ice)"/><stop offset="1" stop-color="var(--ridge)"/></linearGradient>
+<linearGradient id="air"><stop stop-color="white" stop-opacity="0"/><stop offset=".5" stop-color="white"/><stop offset="1" stop-color="white"/></linearGradient>
+<mask id="mist"><path fill="url(#air)" d="M460 0h980v620H460z"/></mask>
+<path id="fir" d="M-1 0v-10l-14 2 6-5-10 2 9-9-5 1 6-6-6 1 6-8-4 1 6-7-4 1 6-9-3 1 4-7-3 1 5-12-2 1 4-20 4 20-2-1 5 12-3-1 5 10-4-2 6 9-3-1 5 9-5-2 9 12-6-2 9 10-11-3 7 6-15-3V0Z"/>
+<g id="pines"><use href="#fir" transform="translate(0 0) scale(.72 .78)"/><use href="#fir" transform="translate(15 1) scale(.49 .52)"/><use href="#fir" transform="translate(29 0) scale(.89 1)"/><use href="#fir" transform="translate(42 -1) scale(.8 .65)"/><use href="#fir" transform="translate(54 1) scale(.41 .54)"/><use href="#fir" transform="translate(64 1) scale(.68 .72)"/><use href="#fir" transform="translate(83 1) scale(.85 .94)"/><use href="#fir" transform="translate(93 0) scale(.56 .62)"/></g>
+<g id="grove"><use href="#pines"/><use href="#pines" transform="translate(104 0) scale(.84 1.18)"/><use href="#pines" transform="translate(186 0) scale(.88 .8)"/><use href="#pines" transform="translate(270 0) scale(.9 1.04)"/></g>
+<path id="bird" d="M-16-4Q-4-5 0 0Q3-8 13-11 5-5 1 4H-1Q-4 0-16-4Z"/>
+<path id="star" d="M0-4 1-1 4 0 1 1 0 4-1 1-4 0-1-1Z"/>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" stitchTiles="stitch"/></filter>
+</defs>
+<g mask="url(#mist)">
+<path fill="url(#horizon)" d="M460 10h980v464H460z"/>
+<g fill="var(--glint)" opacity="var(--dusk)"><use href="#star" x="765" y="160"/><use href="#star" x="1140" y="36"/><use href="#star" x="1212" y="116"/><use href="#star" x="1339" y="73"/><use href="#star" x="829" y="64"/><use href="#star" x="718" y="238"/><path stroke="var(--glint)" stroke-linecap="round" stroke-width="3" d="M1188 63h.1m97 55h.1m-171-26h.1m224 72h.1M878 32h.1M801 202h.1M755 90h.1M701 164h.1M1256 75h.1M950 17h.1M1368 123h.1"/></g>
+<circle cx="983" cy="192" r="120" fill="var(--sun)"/>
+<g fill="var(--cloud)" opacity=".82"><path d="M702 215h225l-32-6-38-2-24-8-28 1-27 9-44 2zM1172 147h255l-29-5-33-2-33-11-45 1-25 8-61 3zM942 164h174l-20-4-27-2-30-5-29 6-41 1zM803 255h173l-48-6-61 2z"/></g>
+<g fill="var(--ink)"><use href="#bird" transform="translate(800 138) scale(1.1)"/><use href="#bird" transform="translate(752 156) scale(.62)"/><use href="#bird" transform="translate(829 102) scale(.58)"/></g>
+<path fill="var(--haze)" d="M503 437 625 377 666 365 748 291 775 306 816 284 862 320 929 253 973 280 998 223 1044 230 1175 270 1250 211 1302 238 1387 142 1413 168 1440 149V500H503Z"/>
+<path fill="var(--ice)" opacity=".86" d="m651 375 97-84-15 35-4-13-17 22-7-2zm103-52 62-39 10 11-13-4-18 22 1-11zm562-92 71-89-12 40-7-9-13 22-4-3z"/>
+<path fill="var(--ridge)" d="M522 460 634 416 711 381 735 355 779 346 817 317 853 349 896 300 915 302 964 258 982 279 1019 219 1047 230 1079 170 1101 159 1122 113 1136 134 1152 141 1186 220 1210 242 1235 203 1250 207 1275 173 1330 254 1362 231 1380 237 1440 158V474Z"/>
+<path fill="var(--rock)" d="m774 396 122-96 18 24 50-66 12 48 43-87 22 40 38-89 17 13 26-70 30 28 34 79 24 22 11-7 14-32 29 43 11-73 56 83 21-15 16 29 72-75v237L750 447Z"/>
+<path fill="url(#snow)" d="M847 367 964 258 951 297 932 312 944 311 899 357 925 316ZM946 347 1019 219 1045 237 1079 170 1101 159 1122 113 1117 175 1093 208 1090 227 1074 233 1034 288 995 309 971 347 978 321ZM1116 178 1127 150 1136 183 1161 201 1178 235 1149 214 1124 212 1135 199ZM1164 303 1235 203 1221 252 1200 267 1197 283ZM1231 254 1275 173 1272 204 1262 214 1271 217 1254 243 1235 255 1216 295ZM1381 283 1440 158 1420 234 1405 241 1400 273Z"/>
+<path fill="var(--ice)" d="m1079 170 22-11 21-46-15 62-23 24 2-17-40 58 17-39-32 44zm-105 139 45-90-5 31-12 11-3 15zm136-137 15-45 8 15 13 3 15 45-20-28 5 18-20-30zm107 68 18-37-7 32-13 8-15 22zm45-48 13-19 12 21-10-8 3 22-9-14-27 36z"/>
+<path fill="var(--shadow)" opacity=".75" d="m992 379 71-97 26-16 29-46-6 41-37 59 58-65 6 15 3-46 40 67-23-17 5 23 17 27 36-28 29-27-25 54 48-65 31 43 58-31 68-51 14 152-500 47Z"/>
+<path fill="var(--mid)" d="m688 451 142-61 79 1 88-51 58-12 39-30 57 39 80-20 54-43 33 15 55-25 67-29v221Z"/>
+<path fill="var(--ridge)" d="M525 477 624 421 723 392 758 373 825 378 878 397 966 419 1062 455V490Z"/>
+</g>
+<path fill="var(--rock)" d="M1440 264 1380 303 1328 328 1257 339 1172 369 1108 384 1077 407 984 423 921 446 882 469H1440Z"/>
+<g fill="var(--rock)"><use href="#grove" transform="translate(1040 429) rotate(-16) scale(.7 .33)"/><use href="#grove" transform="translate(1244 360) rotate(-19) scale(.69 .62)"/></g>
+<path fill="var(--mid)" d="M443 546Q585 464 640 441L687 425 735 415 786 430 837 438 900 446 961 462 994 495H505Z"/>
+<g fill="var(--mid)"><use href="#grove" transform="translate(552 488) rotate(-20) scale(.5 .38)"/><use href="#grove" transform="translate(715 432) rotate(9) scale(.63 .39)"/></g>
+<path fill="url(#lake)" d="M690 456H1440V621H431Z"/>
+<path fill="var(--glint)" opacity=".8" d="M835 460h271l-147 6 82 4-172 2 119 6-104 8 125 4-165 4 70 5-62 9 98-2-90 15 8 4-142 16 24-13 102-15-54-5 97-19-13-6 53-6-47-8Z"/>
+<path fill="var(--shadow)" d="M1440 305 1390 339 1312 368 1262 391 1152 414 1100 438 1022 448 984 457 1202 465 1440 467Z"/>
+<g fill="var(--shadow)">
+<use href="#grove" transform="translate(1030 453) rotate(-13) scale(.49 .33)"/><use href="#grove" transform="translate(1160 423) rotate(-18) scale(.76 .84)"/><use href="#grove" transform="translate(1350 361) rotate(-24) scale(.83 1.1)"/></g>
+<path fill="var(--pine)" d="M0 535 70 553 183 572 301 578 384 559 454 553 512 534 604 522 663 487 715 469 776 465 834 477 853 489 749 494 733 506 682 518 672 535 579 575 824 558 904 530 975 514 940 499 1013 489 1176 477 1235 449 1316 430 1440 377V626H0Z"/>
+<g fill="var(--pine)">
+<use href="#grove" transform="translate(580 560) rotate(-26) scale(.52 .44)"/>
+<use href="#pines" transform="translate(707 490) rotate(-3) scale(.98 .72)"/>
+<use href="#fir" transform="translate(746 488) scale(1 1.14)"/>
+<use href="#fir" transform="translate(718 497) scale(.83 .97)"/>
+<use href="#grove" transform="translate(1122 503) rotate(-15) scale(.72 .98)"/>
+<use href="#fir" transform="translate(1290 458) scale(1.7 2.07)"/>
+<use href="#fir" transform="translate(1399 439) scale(2.8 3.58)"/>
+<use href="#fir" transform="translate(1354 439) scale(2.15 2.69)"/>
+<use href="#fir" transform="translate(1436 430) scale(2.5 2.98)"/>
+<use href="#grove" transform="translate(0 554) rotate(11) scale(.52 .48)"/>
+<use href="#fir" transform="translate(16 545) scale(1.42 1.58)"/>
+<use href="#fir" transform="translate(49 551) scale(.92 .99)"/>
+<use href="#grove" transform="translate(345 582) rotate(-10) scale(.67 .39)"/>
+</g>
+<path fill="var(--water)" d="M763 620Q858 580 1054 558T1192 523Q1166 509 1046 500L1142 492 999 495 955 499Q1231 537 978 544T493 620Z"/>
+<path fill="var(--glint)" opacity=".75" d="m931 550 163-7-115 13 21 1-148 14 52-10-68 2zm-307 59 184-33-42 13 61-4-109 16 3 3z"/>
+<path fill="var(--mid)" d="M1440 547 1305 558 1242 584 1104 618 1440 624ZM0 587l247 33H0Z"/>
+<g transform="translate(1043 430)"><path fill="#ae4824" d="M0 56V27L23 7l24 20v29Z"/><path fill="#d95a2b" d="M47 26h50v30H47Z"/><path fill="var(--pine)" d="M-6 29 21 3h57l26 26H42L21 9 1 29zM61 3v-9h7V5ZM13 55V35h14v20Z"/><path fill="var(--ice)" d="M55 35h11v11H55zm22 0h11v11H77zM17 21h7v7h-7z"/><path fill="var(--bright)" opacity="var(--dusk)" d="M55 35h11v11H55zm22 0h11v11H77zM17 21h7v7h-7z"/><path fill="var(--cloud)" opacity=".65" d="M66-8C84-27 41-24 85-53 57-24 99-26 66-8Z"/></g>
+<path fill="var(--pine)" d="m996 501 37-19 131 1 32 11-115 8Z"/>
+<path filter="url(#grain)" opacity=".095" d="M0 0h1440v620H0z" style="mix-blend-mode:multiply"/>
+</svg>
+</div>
+<section class="work wrap" id="work" aria-labelledby="what">
+<h2 id="what">What we <em>build</em></h2>
+<div class="grid">
+<article>
+<div class="row">
+<svg class="icon" viewBox="0 0 52 52" aria-hidden="true" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linejoin="round" stroke-linecap="round">
+<rect x="10" y="2" width="30" height="47" rx="7"/><path d="M22 7h6M22 43h6"/><path d="M14 34 22 18l4 8 3-6 7 14Z" fill="currentColor" stroke="none"/><circle cx="32" cy="15" r="3.8" fill="var(--bright)" stroke="none"/>
+</svg>
+<span class="status">In development</span>
+</div>
+<h3>Android apps</h3>
+<p>We design for small screens and short moments, with controls you can reach with one hand.</p>
+</article>
+<article>
+<div class="row">
+<svg class="icon" viewBox="0 0 52 52" aria-hidden="true" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linejoin="round" stroke-linecap="round">
+<rect x="2" y="6" width="48" height="39" rx="6"/><path d="M3 17h46M9 12h.2M14 12h.2M19 12h.2"/><path d="M9 39 18 22l5 10 4-6 7 13Z" stroke="none" fill="currentColor"/><circle cx="37" cy="26" r="4.1" fill="var(--bright)" stroke="none"/>
+</svg>
+<span class="status">In development</span>
+</div>
+<h3>Chrome extensions</h3>
+<p>We build tools that work inside your current tab, so you can get things done without switching windows.</p>
+</article>
+</div>
+</section>
+<section class="about" id="company" aria-labelledby="who">
+<div class="wrap">
+<div><div class="tag">Company &amp; support</div><h2 id="who">Karasan <em>LLC</em></h2></div>
+<div class="copy"><p>Karasan LLC is an independent software company registered in Wyoming, United States.</p>
+<p>For product questions or support, email our team. If you’re reporting an issue, include the app or extension name and what happened.</p>
+<a class="more" href="mailto:infokarasanllc@gmail.com">infokarasanllc@gmail.com <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 17 14-14M5 3h12v12"/></svg></a>
+</div>
+</div>
+</section>
+</main>
+<footer><div class="wrap"><span>© 2026 Karasan LLC</span><a href="#top">Back to top ↑</a></div></footer>
+<script>
+const mode = document.querySelector('.mode');
+mode.hidden = false;
+function setNight(isNight) {
+  document.documentElement.classList.toggle('night', isNight);
+  mode.setAttribute('aria-pressed', String(isNight));
+  document.querySelector('meta[name="theme-color"]').content = isNight ? '#142d3c' : '#f9f6ea';
+}
+mode.addEventListener('click', () => setNight(mode.getAttribute('aria-pressed') !== 'true'));
+</script>
+</body>
+</html>
